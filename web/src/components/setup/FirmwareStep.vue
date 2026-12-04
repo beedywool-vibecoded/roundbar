@@ -1,9 +1,9 @@
 <script setup lang="ts">
 // Step 2: the release check and update of the Firmware card (lib/firmware.ts).
-import M3Expand from '../M3Expand.vue';
+import M3Expand from '@beedywool/kit/components/M3Expand.vue';
 import { computed, watchEffect } from 'vue';
-import Icon from '../Icon.vue';
-import ShapeLoader from '../ShapeLoader.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
+import ShapeLoader from '@beedywool/kit/components/ShapeLoader.vue';
 import SetupHero from './SetupHero.vue';
 import { mb, useFirmware } from '@/lib/firmware';
 import { wiz } from '@/lib/setup';

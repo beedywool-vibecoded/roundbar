@@ -2,7 +2,7 @@
 // Row of shape chips, each drawing its shape. Picking the fallback emits it like any other;
 // callers decide whether that clears the stored value.
 import { SHAPE_LABELS } from '@/lib/model';
-import { BUTTON_SHAPES, buttonPath, type ButtonShape } from '@/lib/shapes';
+import { BUTTON_SHAPES, buttonPath, type ButtonShape } from '@/lib/buttonShapes';
 
 defineProps<{ modelValue: ButtonShape; fallback: ButtonShape; fill: string; label: string }>();
 const emit = defineEmits<{ 'update:modelValue': [s: ButtonShape] }>();

@@ -1,6 +1,5 @@
 import { createRouter, createWebHashHistory } from 'vue-router';
 import { config, dirty } from './lib/store';
-import { reloadOnStaleChunks } from './lib/staleChunks';
 
 // Hash history: the Go server only has to serve index.html at `/`, and the token arrives
 // in the hash anyway (lib/token.ts clears it first).
@@ -13,7 +12,8 @@ export const router = createRouter({
             path: '/profiles/:pid/pages/:page',
             name: 'page',
             component: () => import('./views/PageEditorView.vue'),
-            props: true,
+            // The view has a `page` of its own (the page object): the id comes in as `pageId`
+            props: (r) => ({ pid: r.params.pid, pageId: r.params.page }),
         },
         { path: '/appearance', name: 'appearance', component: () => import('./views/AppearanceView.vue') },
         { path: '/device', name: 'device', component: () => import('./views/DeviceView.vue') },
@@ -30,5 +30,3 @@ window.addEventListener('beforeunload', (e) => {
         e.returnValue = '';
     }
 });
-
-reloadOnStaleChunks(router);

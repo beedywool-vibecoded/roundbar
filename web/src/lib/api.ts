@@ -87,7 +87,7 @@ export async function requestFull<T>(
     if (mockMode) return { data: (await (await mockHandler())(method, path, body)) as T, headers: new Headers() };
     const res = await send(method, path, body);
     const text = await res.text();
-    let data: unknown = null;
+    let data: unknown;
     try {
         data = text ? JSON.parse(text) : null;
     } catch {

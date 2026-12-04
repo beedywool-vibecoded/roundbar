@@ -1,8 +1,8 @@
 <script setup lang="ts">
 // Step 6: integrations for what's installed: Steam, MangoHud, OBS, Discord / Vesktop.
 import { computed } from 'vue';
-import Icon from '../Icon.vue';
-import M3Shape from '../M3Shape.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
+import M3Shape from '@beedywool/kit/components/M3Shape.vue';
 import DiscordCard from '../DiscordCard.vue';
 import ObsCard from '../ObsCard.vue';
 import VesktopToggle from '../VesktopToggle.vue';
@@ -10,7 +10,7 @@ import SetupHero from './SetupHero.vue';
 import { newPage } from '@/lib/model';
 import { PRESETS } from '@/lib/presets';
 import { addPreset, detected, gamesProfile } from '@/lib/setup';
-import { toast } from '@/lib/ui';
+import { toast } from '@beedywool/kit/lib/ui';
 
 defineEmits<{ finish: [] }>(); // passed to every step; only the board step uses it
 
@@ -89,7 +89,7 @@ function addMango() {
             </div>
             <div class="row-actions">
                 <button v-if="!hasMango" class="btn btn-tonal st" type="button" @click="addMango">
-                    <Icon name="add" :size="18" /> {{ games ? `Add to ${games.name}` : 'Add a Games profile with it' }}
+                    <Icon name="plus" :size="18" /> {{ games ? `Add to ${games.name}` : 'Add a Games profile with it' }}
                 </button>
                 <span v-else class="ok small"><Icon name="check" :size="18" /> Added to {{ games?.name }}</span>
             </div>

@@ -1,8 +1,8 @@
 // Labels, defaults, id generation and validation for the config (docs/spec.md section 1).
 import { comboError } from './keys';
 import { validText } from './layouts';
-import { BUTTON_SHAPES, type ButtonShape } from './shapes';
-import { DEFAULT_SEED, devicePalette, validHex } from './theme';
+import { BUTTON_SHAPES, type ButtonShape } from './buttonShapes';
+import { DEFAULT_SEED, devicePalette, validHex } from './devicePalette';
 import {
     PALETTE_ROLES,
     type Action,

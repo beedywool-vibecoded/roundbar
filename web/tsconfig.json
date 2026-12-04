@@ -2,8 +2,9 @@
     "extends": "@vue/tsconfig/tsconfig.dom.json",
     "compilerOptions": {
         "noUncheckedIndexedAccess": true,
+        "lib": ["ES2022", "DOM", "DOM.Iterable"],
         "paths": { "@/*": ["./src/*"] },
         "types": ["vite/client"]
     },
-    "include": ["src/**/*.ts", "src/**/*.vue", "env.d.ts"]
+    "files": ["src/main.ts", "env.d.ts"]
 }

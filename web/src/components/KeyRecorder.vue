@@ -2,8 +2,8 @@
 // Key combo in the spec syntax. Record captures the next key press; the modifier chips and
 // the key menu cover what the browser can't catch (Super, Ctrl+W and the like).
 import { computed, onBeforeUnmount, ref } from 'vue';
-import Icon from './Icon.vue';
-import M3Select from './M3Select.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
+import M3Select from '@beedywool/kit/components/M3Select.vue';
 import {
     KEY_NAMES,
     MODIFIERS,
@@ -109,7 +109,7 @@ onBeforeUnmount(stop);
             <span v-else class="hint">No key yet</span>
             <span class="spacer" />
             <button v-if="!recording" class="btn btn-tonal st rec" type="button" @click="start">
-                <Icon name="radio_button_checked" :size="18" /> Record
+                <Icon name="radioButtonChecked" :size="18" /> Record
             </button>
             <button v-else class="btn btn-text st rec" type="button" @click="stop">Cancel</button>
         </div>

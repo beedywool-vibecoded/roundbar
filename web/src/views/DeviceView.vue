@@ -1,20 +1,18 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
-import Icon from '@/components/Icon.vue';
-import M3Shape from '@/components/M3Shape.vue';
-import M3Slider from '@/components/M3Slider.vue';
-import SwitchRow from '@/components/SwitchRow.vue';
-import M3Select from '@/components/M3Select.vue';
-import NumField from '@/components/NumField.vue';
-import ImageList from '@/components/ImageList.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
+import M3Shape from '@beedywool/kit/components/M3Shape.vue';
+import M3Slider from '@beedywool/kit/components/M3Slider.vue';
+import SwitchRow from '@beedywool/kit/components/SwitchRow.vue';
+import M3Select from '@beedywool/kit/components/M3Select.vue';
+import NumField from '@beedywool/kit/components/NumField.vue';
 import DiscordCard from '@/components/DiscordCard.vue';
 import FirmwareCard from '@/components/FirmwareCard.vue';
 import ObsCard from '@/components/ObsCard.vue';
 import BackupCard from '@/components/BackupCard.vue';
-import type { ImageBinding } from '@/lib/assets';
-import { LIMITS, PAGE_TYPES, ROTATIONS } from '@/lib/model';
-import { config, daemonUp, findProfile, issuesUnder, live, onWindows } from '@/lib/store';
+import { PAGE_TYPES, ROTATIONS } from '@/lib/model';
+import { config, daemonUp, findProfile, live, onWindows } from '@/lib/store';
 import type { EdgeDoubleTap, KeyboardLayout } from '@/lib/types';
 import { LAYOUTS, layoutName } from '@/lib/layouts';
 
@@ -101,7 +99,7 @@ const seconds = (s: number) =>
                     <div class="card-head">
                         <h2>Status</h2>
                         <RouterLink to="/setup" class="btn btn-text st"
-                            ><Icon name="restart_alt" :size="18" /> Run setup again</RouterLink
+                            ><Icon name="restartAlt" :size="18" /> Run setup again</RouterLink
                         >
                     </div>
 
@@ -272,7 +270,7 @@ const seconds = (s: number) =>
                             <div>Screen rotation</div>
                             <div class="muted small">Turn the screen to match how the device is mounted</div>
                         </div>
-                        <div class="seg" role="radiogroup" aria-label="Screen rotation">
+                        <div class="segmented" role="radiogroup" aria-label="Screen rotation">
                             <button
                                 v-for="r in ROTATIONS"
                                 :key="r"
@@ -283,7 +281,6 @@ const seconds = (s: number) =>
                                 :aria-checked="dev.rotation === r"
                                 @click="dev.rotation = r"
                             >
-                                <Icon v-if="dev.rotation === r" name="check" :size="18" />
                                 {{ r }}°
                             </button>
                         </div>
@@ -291,18 +288,22 @@ const seconds = (s: number) =>
                     <div class="setting col">
                         <div class="form-row">
                             <NumField
-                                v-model="dev.dimAfter"
+                                :model-value="dev.dimAfter"
+                                integer
                                 label="Dim after"
                                 suffix="s"
                                 :min="0"
                                 :help="`Idle time before dimming to 20 %: ${seconds(dev.dimAfter)}`"
+                                @update:model-value="(v) => (dev.dimAfter = v ?? Number.NaN)"
                             />
                             <NumField
-                                v-model="dev.sleepAfter"
+                                :model-value="dev.sleepAfter"
+                                integer
                                 label="Screen off after"
                                 suffix="s"
                                 :min="0"
                                 :help="`Idle time before the screen turns off: ${seconds(dev.sleepAfter)}`"
+                                @update:model-value="(v) => (dev.sleepAfter = v ?? Number.NaN)"
                             />
                         </div>
                         <p class="muted small" style="margin: 0">0 means never.</p>
@@ -348,7 +349,7 @@ const seconds = (s: number) =>
                             <div>Double tap on the edge</div>
                             <div class="muted small">Two quick taps near the left or right edge.</div>
                         </div>
-                        <div class="seg" role="radiogroup" aria-label="Double tap on the edge">
+                        <div class="segmented" role="radiogroup" aria-label="Double tap on the edge">
                             <button
                                 v-for="g in EDGE_TAPS"
                                 :key="g.id"
@@ -359,7 +360,6 @@ const seconds = (s: number) =>
                                 :aria-checked="dev.edgeDoubleTap === g.id"
                                 @click="dev.edgeDoubleTap = g.id"
                             >
-                                <Icon v-if="dev.edgeDoubleTap === g.id" name="check" :size="18" />
                                 {{ g.label }}
                             </button>
                         </div>

@@ -3,12 +3,12 @@
 // port. The server adds (or removes) one flag in vesktop-flags.conf; Vesktop picks it up
 // when it restarts. Shows nothing when Vesktop isn't installed.
 import { computed, onMounted, ref } from 'vue';
-import Icon from './Icon.vue';
-import M3Switch from './M3Switch.vue';
-import ShapeLoader from './ShapeLoader.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
+import M3Switch from '@beedywool/kit/components/M3Switch.vue';
+import ShapeLoader from '@beedywool/kit/components/ShapeLoader.vue';
 import { api } from '@/lib/api';
 import type { VesktopInfo } from '@/lib/types';
-import { toastError } from '@/lib/ui';
+import { toastError } from '@beedywool/kit/lib/ui';
 
 const info = ref<VesktopInfo | null>(null);
 const busy = ref(false);
@@ -57,7 +57,7 @@ async function set(on: boolean) {
             </span>
         </p>
         <p v-if="restart" class="restart small" role="status">
-            <Icon name="restart_alt" :size="16" />
+            <Icon name="restartAlt" :size="16" />
             {{
                 enabled
                     ? 'Done. Quit Vesktop completely and start it again to turn it on.'

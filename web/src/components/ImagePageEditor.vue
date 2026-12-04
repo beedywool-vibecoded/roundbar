@@ -2,8 +2,7 @@
 // Pictures of an `image` page: the upload and thumbnails (ImageList), slideshow interval
 // and fit. A GIF plays alone, stills make a slideshow of up to 20.
 import { computed } from 'vue';
-import Icon from './Icon.vue';
-import M3Slider from './M3Slider.vue';
+import M3Slider from '@beedywool/kit/components/M3Slider.vue';
 import ImageList from './ImageList.vue';
 import type { ImageBinding } from '@/lib/assets';
 import { IMAGE_DEFAULTS, LIMITS, isGif } from '@/lib/model';
@@ -81,7 +80,7 @@ const fit = computed({
                 <div>Fit</div>
                 <div class="muted small">{{ FITS.find((f) => f.value === fit)!.hint }}</div>
             </div>
-            <div class="seg" role="radiogroup" aria-label="Fit">
+            <div class="segmented" role="radiogroup" aria-label="Fit">
                 <button
                     v-for="f in FITS"
                     :key="f.value"
@@ -92,7 +91,6 @@ const fit = computed({
                     :aria-checked="fit === f.value"
                     @click="fit = f.value"
                 >
-                    <Icon v-if="fit === f.value" name="check" :size="18" />
                     {{ f.label }}
                 </button>
             </div>

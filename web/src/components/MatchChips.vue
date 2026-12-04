@@ -3,7 +3,7 @@
 // the daemon has seen are offered by app id; an entry matches a window's id or its class.
 // `*` is a wildcard: "steam_app_*" matches every Steam game.
 import { computed, ref } from 'vue';
-import Icon from './Icon.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
 import { matchesEntry } from '@/lib/model';
 import { live } from '@/lib/store';
 import type { App } from '@/lib/types';
@@ -63,13 +63,13 @@ function onKey(e: KeyboardEvent) {
             <span class="lbl">Apps (id or window class)</span>
             <span class="in wrap">
                 <span v-for="m in model" :key="m" class="fchip on chip-in">
-                    <Icon v-if="m.includes('*')" name="auto_awesome" :size="14" class="wild" />
+                    <Icon v-if="m.includes('*')" name="autoAwesome" :size="14" class="wild" />
                     {{ m }}
                     <span
                         v-if="props.takenBy(m)"
                         v-tip="`Also matched by ${props.takenBy(m)}, which comes first`"
                         class="also"
-                        ><Icon name="warning" :size="14"
+                        ><Icon name="alert" :size="14"
                     /></span>
                     <button type="button" class="x" :aria-label="`Remove ${m}`" @click.prevent="remove(m)">
                         <Icon name="close" :size="16" />
@@ -83,7 +83,7 @@ function onKey(e: KeyboardEvent) {
         </p>
         <div v-if="patterns.length" class="chips">
             <button v-for="p in patterns" :key="p.id" v-tip="p.tip" type="button" class="fchip st" @click="add(p.id)">
-                <Icon :name="p.icon" :size="16" />
+                <Icon :symbol="p.icon" :size="16" />
                 {{ p.label }}
             </button>
         </div>
@@ -99,7 +99,7 @@ function onKey(e: KeyboardEvent) {
                     :class="{ focusedapp: s.focused }"
                     @click="add(s.id)"
                 >
-                    <Icon :name="s.focused ? 'desktop_windows' : 'add'" :size="16" />
+                    <Icon :name="s.focused ? 'desktopWindows' : 'plus'" :size="16" />
                     {{ s.id }}
                     <span v-if="s.focused" class="tag">focused</span>
                 </button>

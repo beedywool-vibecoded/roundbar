@@ -1,8 +1,8 @@
 <script setup lang="ts">
 // Firmware updates (logic in lib/firmware.ts, shared with the setup).
 import { nextTick, ref } from 'vue';
-import Icon from './Icon.vue';
-import ShapeLoader from './ShapeLoader.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
+import ShapeLoader from '@beedywool/kit/components/ShapeLoader.vue';
 import { live } from '@/lib/store';
 import { mb, useFirmware } from '@/lib/firmware';
 
@@ -55,7 +55,7 @@ function install() {
                 :disabled="busy || checking"
                 @click="load(true)"
             >
-                <Icon name="refresh" :size="20" />
+                <Icon name="reset" :size="20" />
             </button>
         </div>
         <dl class="facts">

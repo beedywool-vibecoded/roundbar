@@ -29,16 +29,18 @@ jobs:
           GOOS=windows GOARCH=arm64 go build -trimpath -ldflags="-H=windowsgui" -o bin/roundbar-arm64.exe ./cmd/roundbar
 
   web:
-    name: Configurator (type check, build)
+    name: Configurator (tests, type check, build)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci --no-audit --no-fund
+        working-directory: web
+      - run: npm test
         working-directory: web
       - run: npm run build
         working-directory: web
@@ -47,6 +49,19 @@ jobs:
           name: configurator-dist
           path: internal/configui/dist
           retention-days: 3
+
+  lint:
+    name: Format and lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run format:check
+      - run: npm run lint
 
   firmware:
     name: Firmware (ESP-IDF build)

@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import Icon from '@/components/Icon.vue';
-import M3Dialog from '@/components/M3Dialog.vue';
-import M3Shape from '@/components/M3Shape.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
+import M3FullscreenDialog from '@beedywool/kit/components/M3FullscreenDialog.vue';
+import M3Shape from '@beedywool/kit/components/M3Shape.vue';
 import MatchChips from '@/components/MatchChips.vue';
 import RoundPreview from '@/components/RoundPreview.vue';
-import ShapeLoader from '@/components/ShapeLoader.vue';
+import ShapeLoader from '@beedywool/kit/components/ShapeLoader.vue';
 import TextField from '@/components/TextField.vue';
-import M3Switch from '@/components/M3Switch.vue';
+import M3Switch from '@beedywool/kit/components/M3Switch.vue';
 import SeedPicker from '@/components/SeedPicker.vue';
 import { api } from '@/lib/api';
 import {
@@ -34,9 +34,10 @@ import {
     profileIndex,
     profilePalette,
 } from '@/lib/store';
-import { SEEDS } from '@/lib/theme';
+import { SEEDS } from '@/lib/devicePalette';
 import type { Page, PageType } from '@/lib/types';
-import { confirm, toast, toastError } from '@/lib/ui';
+import { confirm } from '@/lib/ask';
+import { toast, toastError } from '@beedywool/kit/lib/ui';
 
 const props = defineProps<{ pid: string }>();
 const router = useRouter();
@@ -216,11 +217,11 @@ async function show(pg: Page) {
 
     <div v-else class="page">
         <div class="page-title">
-            <RouterLink v-tip="'All profiles'" class="icon-btn st" to="/"><Icon name="arrow_back" /></RouterLink>
+            <RouterLink v-tip="'All profiles'" class="icon-btn st back" to="/"><Icon name="back" /></RouterLink>
             <h1 class="ellipsis">{{ profile.name || pid }}</h1>
             <span v-if="isDefault" class="chip">Fallback</span>
             <span v-if="focusMatches" class="chip active"
-                ><Icon name="desktop_windows" :size="14" /> Matches the focused window</span
+                ><Icon name="desktopWindows" :size="14" /> Matches the focused window</span
             >
         </div>
 
@@ -286,10 +287,10 @@ async function show(pg: Page) {
                         :disabled="full"
                         @click="paste"
                     >
-                        <Icon name="content_paste" :size="18" /> Paste page
+                        <Icon name="contentPaste" :size="18" /> Paste page
                     </button>
                     <button class="btn btn-tonal st" type="button" :disabled="full" @click="adding = true">
-                        <Icon name="add" :size="18" /> Add page
+                        <Icon name="plus" :size="18" /> Add page
                     </button>
                 </div>
                 <p class="muted small" style="margin: 0 0 8px">
@@ -317,13 +318,13 @@ async function show(pg: Page) {
                                     <span class="ellipsis">{{ pg.title || pageTypeInfo(pg.type).label }}</span>
                                     <Icon
                                         v-if="issuesUnder(`profiles[${index}].pages[${i}]`).length"
-                                        name="warning"
+                                        name="alert"
                                         :size="18"
                                         class="err-icon"
                                     />
                                 </div>
                                 <div class="muted small ellipsis">
-                                    <Icon :name="pageTypeInfo(pg.type).icon" :size="14" />
+                                    <Icon :symbol="pageTypeInfo(pg.type).icon" :size="14" />
                                     {{ pageTypeInfo(pg.type).label }} · {{ pageSummary(pg) }}
                                 </div>
                             </div>
@@ -340,7 +341,7 @@ async function show(pg: Page) {
                                 <Icon v-else name="cast" :size="20" />
                             </button>
                             <button v-tip="'Copy page'" class="icon-btn st" type="button" @click="copy(pg)">
-                                <Icon name="content_copy" :size="20" />
+                                <Icon name="copy" :size="20" />
                             </button>
                             <button
                                 v-tip="'Move up'"
@@ -349,7 +350,7 @@ async function show(pg: Page) {
                                 :disabled="i === 0"
                                 @click="move(i, -1)"
                             >
-                                <Icon name="arrow_upward" :size="20" />
+                                <Icon name="arrowUpward" :size="20" />
                             </button>
                             <button
                                 v-tip="'Move down'"
@@ -358,7 +359,7 @@ async function show(pg: Page) {
                                 :disabled="i === profile.pages.length - 1"
                                 @click="move(i, 1)"
                             >
-                                <Icon name="arrow_downward" :size="20" />
+                                <Icon name="arrowDownward" :size="20" />
                             </button>
                             <button
                                 v-tip="profile.pages.length <= 1 ? 'A profile needs one page' : 'Delete'"
@@ -367,7 +368,7 @@ async function show(pg: Page) {
                                 :disabled="profile.pages.length <= 1"
                                 @click="remove(pg, i)"
                             >
-                                <Icon name="delete" :size="20" />
+                                <Icon name="remove" :size="20" />
                             </button>
                         </div>
                     </li>
@@ -375,7 +376,7 @@ async function show(pg: Page) {
             </section>
         </div>
 
-        <M3Dialog v-model="adding" title="Add a page">
+        <M3FullscreenDialog v-model="adding" title="Add a page" no-cancel>
             <div class="types">
                 <button
                     v-for="(t, i) in PAGE_TYPES"
@@ -406,7 +407,7 @@ async function show(pg: Page) {
                     </span>
                 </button>
             </div>
-        </M3Dialog>
+        </M3FullscreenDialog>
     </div>
 </template>
 

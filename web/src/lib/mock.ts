@@ -3,7 +3,7 @@
 import iconsJson from '../../../shared/icons.json';
 import { ApiError, emitFlash } from './api';
 import { starterConfig } from './model';
-import { devicePalette } from './theme';
+import { devicePalette } from './devicePalette';
 import type { AssetInfo, Config, InstalledApp, Status, VesktopInstall } from './types';
 
 // `?mock&new` starts without a config file; plain `?mock` with a sample that shows every page type.

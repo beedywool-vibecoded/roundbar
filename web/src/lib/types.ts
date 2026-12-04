@@ -1,6 +1,6 @@
 // Config, status and action types, mirroring docs/spec.md sections 1, 3 and 4.
 import type { LayoutId } from './layouts.gen';
-import type { ButtonShape } from './shapes';
+import type { ButtonShape } from './buttonShapes';
 
 export type { ButtonShape };
 

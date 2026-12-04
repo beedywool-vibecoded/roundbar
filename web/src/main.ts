@@ -1,20 +1,29 @@
 // token first: it clears `#t=…` from the URL before the router reads the hash.
 import { token, mockMode } from './lib/token';
 import { createApp } from 'vue';
+import { kit } from '@beedywool/kit';
+import '@beedywool/kit/styles.css';
+import './styles.css';
 import App from './App.vue';
 import { router } from './router';
+import { APP, MARK, THEME } from './app';
+import { ICONS } from './icons';
 import { setUnauthorizedHandler } from './lib/api';
-import { initTheme } from './lib/theme';
-import { vTip } from './lib/tooltip';
 import { authProblem } from './lib/session';
 import { loadAll, startLive } from './lib/store';
-import './styles.css';
 
-initTheme();
+// The kit's install: identity, mark, icons, then the theme (the first paint already has the device's
+// last seed), tooltips and stale-chunk reloads. No service worker: the Go service serves the page
+// on 127.0.0.1 for one session. Roundbar keeps its own API client (lib/api.ts, the Go server's
+// token protocol), so the kit's `api` isn't configured.
+const app = createApp(App)
+    .use(router)
+    .use(kit, { app: APP, mark: MARK, icons: ICONS, router, theme: THEME, pwa: false });
+
 setUnauthorizedHandler(() => (authProblem.value = 'expired'));
 if (!token && !mockMode) authProblem.value = 'missing';
 else {
     loadAll();
     startLive();
 }
-createApp(App).use(router).directive('tip', vTip).mount('#app');
+app.mount('#app');

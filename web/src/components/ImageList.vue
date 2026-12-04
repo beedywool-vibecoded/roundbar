@@ -4,12 +4,13 @@
 // in the list; without it GIFs are refused. The list is reached through `bind`, so an
 // upload that ends after the editor closed still lands where it started.
 import { computed, ref } from 'vue';
-import Icon from './Icon.vue';
-import ShapeLoader from './ShapeLoader.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
+import ShapeLoader from '@beedywool/kit/components/ShapeLoader.vue';
 import { api } from '@/lib/api';
 import { useAssets, type ImageBinding } from '@/lib/assets';
 import { LIMITS, isGif } from '@/lib/model';
-import { confirm, toast, toastError } from '@/lib/ui';
+import { confirm } from '@/lib/ask';
+import { toast, toastError } from '@beedywool/kit/lib/ui';
 
 const props = withDefaults(
     defineProps<{
@@ -244,7 +245,7 @@ const full = computed(() => !hasGif.value && images.value.length + pending.value
             >
                 <img v-if="assets.src(id)" :src="assets.src(id)" :alt="`Image ${i + 1}`" draggable="false" />
                 <div v-else-if="assets.failed(id)" v-tip="`${id} is missing on the PC`" class="ph">
-                    <Icon name="warning" :size="24" />
+                    <Icon name="alert" :size="24" />
                 </div>
                 <div v-else class="ph"><ShapeLoader small label="Loading" /></div>
                 <span v-if="images.length > 1" class="num">{{ i + 1 }}</span>
@@ -259,7 +260,7 @@ const full = computed(() => !hasGif.value && images.value.length + pending.value
                         :aria-label="`Move image ${i + 1} left`"
                         @click="move(i, -1)"
                     >
-                        <Icon name="chevron_left" :size="18" />
+                        <Icon name="chevronLeft" :size="18" />
                     </button>
                     <button
                         v-tip="'Remove'"
@@ -268,7 +269,7 @@ const full = computed(() => !hasGif.value && images.value.length + pending.value
                         :aria-label="`Remove image ${i + 1}`"
                         @click="remove(i)"
                     >
-                        <Icon name="delete" :size="18" />
+                        <Icon name="remove" :size="18" />
                     </button>
                     <button
                         v-if="images.length > 1"
@@ -279,7 +280,7 @@ const full = computed(() => !hasGif.value && images.value.length + pending.value
                         :aria-label="`Move image ${i + 1} right`"
                         @click="move(i, 1)"
                     >
-                        <Icon name="chevron_right" :size="18" />
+                        <Icon name="chevronRight" :size="18" />
                     </button>
                 </div>
             </li>

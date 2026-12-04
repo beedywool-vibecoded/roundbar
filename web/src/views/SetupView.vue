@@ -3,8 +3,8 @@
 // from the Device page. Steps with nothing to do move on by themselves; `?step=<id>` opens one.
 import { computed, onBeforeUnmount, onMounted, ref, watch, type Component } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import Icon from '@/components/Icon.vue';
-import ShapeLoader from '@/components/ShapeLoader.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
+import ShapeLoader from '@beedywool/kit/components/ShapeLoader.vue';
 import AppsStep from '@/components/setup/AppsStep.vue';
 import BoardStep from '@/components/setup/BoardStep.vue';
 import DesktopStep from '@/components/setup/DesktopStep.vue';
@@ -14,7 +14,7 @@ import FirmwareStep from '@/components/setup/FirmwareStep.vue';
 import KeyboardStep from '@/components/setup/KeyboardStep.vue';
 import { STEP_LABELS, hasExtras, loadApps, wiz, type StepId } from '@/lib/setup';
 import { dirty, save, saving, setSetupDone } from '@/lib/store';
-import { toast } from '@/lib/ui';
+import { toast } from '@beedywool/kit/lib/ui';
 
 const route = useRoute();
 const router = useRouter();
@@ -152,7 +152,7 @@ async function skip() {
 
             <footer class="setup-nav">
                 <button v-if="index > 0" class="btn btn-text st" type="button" :disabled="wiz.busy" @click="back">
-                    <Icon name="arrow_back" :size="18" /> Back
+                    <Icon name="back" :size="18" /> Back
                 </button>
                 <span class="grow" />
                 <span v-if="autoPending" class="auto small" role="status">
@@ -171,7 +171,7 @@ async function skip() {
                     {{ dirty ? 'Save and finish' : 'Finish' }}
                 </button>
                 <button v-else class="btn btn-filled btn-lg st" type="button" :disabled="wiz.busy" @click="next">
-                    {{ nextLabel }} <Icon name="arrow_forward" :size="20" />
+                    {{ nextLabel }} <Icon name="arrowForward" :size="20" />
                 </button>
             </footer>
         </div>

@@ -1,10 +1,13 @@
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
+import { kitPlugin } from '@beedywool/kit/vite';
 
-// The build goes straight into the Go embed folder: `npm run build`, then `go build`.
+// The build goes straight into the Go embed folder: `npm run build`, then `go build`. The kit's plugin
+// keeps the kit out of dependency pre-bundling. It also copies the kit's sw-kit.js, unused here: the
+// configurator registers no service worker (`pwa: false` in main.ts).
 export default defineConfig({
-    plugins: [vue()],
+    plugins: [vue(), kitPlugin()],
     resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
     build: {
         outDir: '../internal/configui/dist',

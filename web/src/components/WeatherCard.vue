@@ -2,8 +2,8 @@
 // Location for clock pages: a city search on Open-Meteo's geocoding API (called from the
 // browser, no key), the units, and a way to drop it. The daemon fetches the forecast.
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
-import Icon from './Icon.vue';
-import ShapeLoader from './ShapeLoader.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
+import ShapeLoader from '@beedywool/kit/components/ShapeLoader.vue';
 import { config } from '@/lib/store';
 import type { WeatherUnits } from '@/lib/types';
 
@@ -96,12 +96,12 @@ const UNITS: { id: WeatherUnits; label: string }[] = [
             <p class="muted small" style="margin: 0">For clock pages. Forecast from Open-Meteo.</p>
 
             <div v-if="weather" class="current">
-                <span class="badge"><Icon name="partly_cloudy_day" :size="24" fill /></span>
+                <span class="badge"><Icon name="partlyCloudyDay" :size="24" filled /></span>
                 <div class="grow">
                     <div class="city">{{ weather.city }}</div>
                     <div class="muted small">{{ weather.lat.toFixed(2) }}, {{ weather.lon.toFixed(2) }}</div>
                 </div>
-                <div class="seg" role="radiogroup" aria-label="Units">
+                <div class="segmented" role="radiogroup" aria-label="Units">
                     <button
                         v-for="u in UNITS"
                         :key="u.id"
@@ -113,12 +113,11 @@ const UNITS: { id: WeatherUnits; label: string }[] = [
                         :aria-checked="weather.units === u.id"
                         @click="weather.units = u.id"
                     >
-                        <Icon v-if="weather.units === u.id" name="check" :size="18" />
                         {{ u.label }}
                     </button>
                 </div>
                 <button class="btn btn-text st" type="button" @click="remove">
-                    <Icon name="delete" :size="18" /> Remove
+                    <Icon name="remove" :size="18" /> Remove
                 </button>
             </div>
 
@@ -140,7 +139,7 @@ const UNITS: { id: WeatherUnits; label: string }[] = [
                 <ul v-if="results.length" class="results" aria-label="Cities">
                     <li v-for="p in results" :key="p.id">
                         <button type="button" class="result st" @click="pick(p)">
-                            <Icon name="location_on" :size="20" />
+                            <Icon name="locationOn" :size="20" />
                             <span class="grow">
                                 <span class="name">{{ p.name }}</span>
                                 <span class="muted small">{{ where(p) }}</span>

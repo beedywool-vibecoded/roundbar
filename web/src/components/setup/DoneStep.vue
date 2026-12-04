@@ -1,14 +1,14 @@
 <script setup lang="ts">
 // Step 7: what's set up, a try-it nudge, and Finish (saves and remembers the setup is done).
 import { computed, ref } from 'vue';
-import Icon from '../Icon.vue';
-import ShapeLoader from '../ShapeLoader.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
+import ShapeLoader from '@beedywool/kit/components/ShapeLoader.vue';
 import SetupHero from './SetupHero.vue';
 import { api } from '@/lib/api';
 import { layoutName } from '@/lib/layouts';
 import { detected, wiz } from '@/lib/setup';
 import { config, dirty, findProfile, live, save } from '@/lib/store';
-import { toast, toastError } from '@/lib/ui';
+import { toast, toastError } from '@beedywool/kit/lib/ui';
 
 const st = computed(() => live.status);
 const added = computed(() => wiz.added.map((id) => findProfile(id)).filter((p) => !!p));
@@ -82,13 +82,13 @@ async function show() {
         <p class="lead">The board follows your apps. Change anything in Profiles and Device.</p>
         <ul class="summary">
             <li v-for="r in rows" :key="r.text" :class="{ off: !r.ok }">
-                <Icon :name="r.icon" :size="20" />
+                <Icon :symbol="r.icon" :size="20" />
                 <span class="grow">{{ r.text }}</span>
                 <Icon v-if="r.ok" name="check" :size="20" class="mark" />
             </li>
         </ul>
         <div v-if="target && st?.device?.connected" class="card-inner try">
-            <Icon name="touch_app" :size="24" />
+            <Icon name="touchApp" :size="24" />
             <div class="grow">
                 <div class="strong">Try it</div>
                 <div class="muted small">

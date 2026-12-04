@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import Icon from '@/components/Icon.vue';
-import M3Dialog from '@/components/M3Dialog.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
+import M3Dialog from '@beedywool/kit/components/M3Dialog.vue';
 import RoundPreview from '@/components/RoundPreview.vue';
 import TextField from '@/components/TextField.vue';
 import { ID_RE, duplicateProfile, matchesAny, matchesEntry, newPage, slug, uniqueId } from '@/lib/model';
 import { PRESETS } from '@/lib/presets';
-import { toast } from '@/lib/ui';
+import { toast } from '@beedywool/kit/lib/ui';
 import { config, focusKeys, isNew, issuesUnder, live, profilePalette } from '@/lib/store';
 import type { Profile } from '@/lib/types';
-import { confirm } from '@/lib/ui';
+import { confirm } from '@/lib/ask';
 
 const router = useRouter();
 const profiles = computed(() => config.value!.profiles);
@@ -112,9 +112,11 @@ function create() {
     <div class="page">
         <div class="page-title">
             <h1>Profiles</h1>
-            <button class="btn btn-filled st" type="button" @click="openCreate">
-                <Icon name="add" :size="18" /> New profile
-            </button>
+            <div class="acts">
+                <button class="btn btn-filled st" type="button" @click="openCreate">
+                    <Icon name="plus" :size="18" /> New profile
+                </button>
+            </div>
         </div>
         <p class="muted intro">
             The device switches profile when the focused window matches one. <strong>Default</strong> is used for
@@ -122,7 +124,7 @@ function create() {
         </p>
 
         <div v-if="isNew" class="card new-banner">
-            <Icon name="auto_awesome" :size="24" />
+            <Icon name="autoAwesome" :size="24" />
             <div class="grow">
                 <div>No config yet</div>
                 <div class="small">
@@ -154,10 +156,10 @@ function create() {
                             <h2 class="ellipsis">{{ p.name }}</h2>
                             <span v-if="p.id === 'default'" class="chip">Fallback</span>
                             <span v-if="activeId === p.id" class="chip active"
-                                ><Icon name="radio_button_checked" :size="14" /> On device</span
+                                ><Icon name="radioButtonChecked" :size="14" /> On device</span
                             >
                             <span v-if="issuesUnder(`profiles[${i}]`).length" class="chip err"
-                                ><Icon name="warning" :size="14" /> {{ issuesUnder(`profiles[${i}]`).length }} to
+                                ><Icon name="alert" :size="14" /> {{ issuesUnder(`profiles[${i}]`).length }} to
                                 fix</span
                             >
                         </div>
@@ -178,7 +180,7 @@ function create() {
                         </div>
                         <div v-else-if="p.id !== 'default'" class="small warn-text">No window matches it yet</div>
                     </div>
-                    <Icon name="chevron_right" class="muted chev" />
+                    <Icon name="chevronRight" class="muted chev" />
                 </RouterLink>
                 <div class="tools">
                     <button
@@ -188,7 +190,7 @@ function create() {
                         :disabled="p.id === 'default' || i <= 1"
                         @click="move(i, -1)"
                     >
-                        <Icon name="arrow_upward" :size="20" />
+                        <Icon name="arrowUpward" :size="20" />
                     </button>
                     <button
                         v-tip="'Move down'"
@@ -197,10 +199,10 @@ function create() {
                         :disabled="p.id === 'default' || i >= profiles.length - 1"
                         @click="move(i, 1)"
                     >
-                        <Icon name="arrow_downward" :size="20" />
+                        <Icon name="arrowDownward" :size="20" />
                     </button>
                     <button v-tip="'Duplicate'" class="icon-btn st" type="button" @click="duplicate(p, i)">
-                        <Icon name="content_copy" :size="20" />
+                        <Icon name="copy" :size="20" />
                     </button>
                     <button
                         v-tip="p.id === 'default' ? 'The default profile stays' : 'Delete'"
@@ -209,7 +211,7 @@ function create() {
                         :disabled="p.id === 'default'"
                         @click="remove(p, i)"
                     >
-                        <Icon name="delete" :size="20" />
+                        <Icon name="remove" :size="20" />
                     </button>
                 </div>
             </article>
@@ -227,7 +229,7 @@ function create() {
                         :aria-checked="!presetId"
                         @click="pickPreset('')"
                     >
-                        <Icon :name="!presetId ? 'check' : 'add'" :size="18" /> Blank
+                        <Icon :name="!presetId ? 'check' : 'plus'" :size="18" /> Blank
                     </button>
                     <button
                         v-for="p in PRESETS"
@@ -240,7 +242,7 @@ function create() {
                         :aria-checked="presetId === p.id"
                         @click="pickPreset(p.id)"
                     >
-                        <Icon :name="presetId === p.id ? 'check' : p.icon" :size="18" /> {{ p.name }}
+                        <Icon :symbol="presetId === p.id ? 'check' : p.icon" :size="18" /> {{ p.name }}
                     </button>
                 </div>
                 <TextField v-model="newName" label="Name" placeholder="Firefox, Code, Games…" />

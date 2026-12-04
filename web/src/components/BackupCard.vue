@@ -2,12 +2,12 @@
 // Backup and restore: the server zips config.json with every asset file, and takes such a zip
 // back. After a restore the config is loaded again from the server.
 import { ref } from 'vue';
-import Icon from './Icon.vue';
-import M3Dialog from './M3Dialog.vue';
-import ShapeLoader from './ShapeLoader.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
+import M3Dialog from '@beedywool/kit/components/M3Dialog.vue';
+import ShapeLoader from '@beedywool/kit/components/ShapeLoader.vue';
 import { api } from '@/lib/api';
 import { dirty, loadAll, loadError } from '@/lib/store';
-import { toast, toastError } from '@/lib/ui';
+import { toast, toastError } from '@beedywool/kit/lib/ui';
 
 const downloading = ref(false);
 const restoring = ref(false);
@@ -103,7 +103,7 @@ async function restore() {
                 are added.
             </p>
             <p v-if="dirty" class="warn-line">
-                <Icon name="warning" :size="18" />
+                <Icon name="alert" :size="18" />
                 <span>Your unsaved changes are discarded too.</span>
             </p>
             <template #actions>

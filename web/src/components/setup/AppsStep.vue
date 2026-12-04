@@ -2,13 +2,13 @@
 // Step 5: ready-made profiles for the apps installed on this PC. Ticked ones are added to the
 // config being edited when moving on, so the usual undo works.
 import { computed, reactive, watch, watchEffect } from 'vue';
-import Icon from '../Icon.vue';
-import ShapeLoader from '../ShapeLoader.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
+import ShapeLoader from '@beedywool/kit/components/ShapeLoader.vue';
 import SetupHero from './SetupHero.vue';
 import { appIconUrl } from '@/lib/api';
 import { addPreset, offers, wiz } from '@/lib/setup';
 import { undo } from '@/lib/store';
-import { toast } from '@/lib/ui';
+import { toast } from '@beedywool/kit/lib/ui';
 
 const picked = reactive(new Set<string>());
 let seeded = false;
@@ -79,7 +79,7 @@ defineExpose({ beforeNext, nextLabel });
                         <span class="box"
                             ><Icon v-if="o.covered || picked.has(o.preset.id)" name="check" :size="18"
                         /></span>
-                        <span class="pic"><Icon :name="o.preset.icon" :size="22" /></span>
+                        <span class="pic"><Icon :symbol="o.preset.icon" :size="22" /></span>
                         <span class="txt">
                             <span class="name">
                                 {{ o.preset.name }}

@@ -455,8 +455,11 @@ go run ./tools/fontpack -out firmware/build/fonts.bin   # rebuilds the glyph pac
 - The glyph pack is built from the system's Noto Sans CJK and Noto Color Emoji. `FORCE_FONTS=1 make flash`
   rewrites it even when unchanged.
 - The README visuals are regenerated with `python3 tools/readme-assets.py`.
-- CI checks Go (`gofmt`, `vet`, tests with `-race`), the configurator and the firmware (in the
-  `espressif/idf:v6.0.3` container).
+- The configurator's shared part (shell, components, styles, fonts, lint and format configs) is
+  [`@beedywool/kit`](https://github.com/beedywool-vibecoded/kit), installed from its release tarball in `web/` and
+  the root. After adding an icon to `web/src/icons.ts` or `shared/icons.json`, run `npm run icons` in `web/`.
+- CI checks Go (`gofmt`, `vet`, tests with `-race`), the configurator (tests, build), formatting and lint, and the
+  firmware (in the `espressif/idf:v6.0.3` container).
 
 </details>
 

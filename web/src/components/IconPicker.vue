@@ -1,8 +1,8 @@
 <script setup lang="ts">
 // Picks one of the icons baked into the firmware (GET /api/icons), with search.
 import { computed, nextTick, ref, watch } from 'vue';
-import M3Dialog from './M3Dialog.vue';
-import Icon from './Icon.vue';
+import M3FullscreenDialog from '@beedywool/kit/components/M3FullscreenDialog.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
 import { icons } from '@/lib/store';
 
 const model = defineModel<string>({ required: true });
@@ -40,7 +40,7 @@ const pretty = (n: string) => n.replace(/_/g, ' ');
 
 <template>
     <button type="button" class="trigger st" :class="{ invalid: !known }" @click="open = true">
-        <span class="glyph"><Icon :name="model" :size="28" fill /></span>
+        <span class="glyph"><Icon :symbol="model" :size="28" filled /></span>
         <span class="txt">
             <span class="lbl">{{ props.label }}</span>
             <span class="val">{{ known ? pretty(model) : `Unknown: ${model || 'none'}` }}</span>
@@ -48,7 +48,7 @@ const pretty = (n: string) => n.replace(/_/g, ' ');
         <Icon name="edit" :size="20" class="muted" />
     </button>
 
-    <M3Dialog v-model="open" :title="`Choose ${props.label.toLowerCase()}`" wide>
+    <M3FullscreenDialog v-model="open" :title="`Choose ${props.label.toLowerCase()}`" wide no-cancel>
         <label class="field search">
             <Icon name="search" />
             <input ref="search" v-model="q" placeholder="Search icons" aria-label="Search icons" />
@@ -66,12 +66,12 @@ const pretty = (n: string) => n.replace(/_/g, ' ');
                 :aria-label="pretty(name)"
                 @click="pick(name)"
             >
-                <Icon :name="name" :size="28" :fill="model === name" />
+                <Icon :symbol="name" :size="28" :filled="model === name" />
                 <span class="name">{{ pretty(name) }}</span>
             </button>
             <p v-if="!shown.length" class="muted">No icon matches "{{ q }}".</p>
         </div>
-    </M3Dialog>
+    </M3FullscreenDialog>
 </template>
 
 <style scoped>

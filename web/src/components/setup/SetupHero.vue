@@ -2,8 +2,8 @@
 // The big shape at the top of a setup step: an M3 Expressive shape with a symbol on it.
 // `board` draws the round Roundbar itself with its USB cable instead.
 import { computed } from 'vue';
-import M3Shape from '../M3Shape.vue';
-import type { ShapeKind } from '@/lib/shapes';
+import M3Shape from '@beedywool/kit/components/M3Shape.vue';
+import type { ShapeKind } from '@beedywool/kit/lib/shapes';
 
 const props = withDefaults(
     defineProps<{

@@ -6,7 +6,8 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { api, onFlash } from './api';
 import { live } from './store';
 import type { FirmwareInfo, FirmwareRelease, FlashEvent } from './types';
-import { confirm, toast, toastError } from './ui';
+import { confirm } from '@/lib/ask';
+import { toast, toastError } from '@beedywool/kit/lib/ui';
 
 const MAX_LINES = 200;
 

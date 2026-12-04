@@ -1,18 +1,18 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import Icon from '@/components/Icon.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
 import RoundPreview from '@/components/RoundPreview.vue';
 import ButtonEditor from '@/components/ButtonEditor.vue';
 import ActionEditor from '@/components/ActionEditor.vue';
 import IconPicker from '@/components/IconPicker.vue';
 import TextField from '@/components/TextField.vue';
-import NumField from '@/components/NumField.vue';
-import M3Select from '@/components/M3Select.vue';
-import M3Switch from '@/components/M3Switch.vue';
-import M3Shape from '@/components/M3Shape.vue';
-import ShapeLoader from '@/components/ShapeLoader.vue';
+import NumField from '@beedywool/kit/components/NumField.vue';
+import M3Select from '@beedywool/kit/components/M3Select.vue';
+import M3Switch from '@beedywool/kit/components/M3Switch.vue';
+import M3Shape from '@beedywool/kit/components/M3Shape.vue';
+import ShapeLoader from '@beedywool/kit/components/ShapeLoader.vue';
 import ShapePicker from '@/components/ShapePicker.vue';
-import M3Slider from '@/components/M3Slider.vue';
+import M3Slider from '@beedywool/kit/components/M3Slider.vue';
 import ImagePageEditor from '@/components/ImagePageEditor.vue';
 import ClockPageEditor from '@/components/ClockPageEditor.vue';
 import TimerPageEditor from '@/components/TimerPageEditor.vue';
@@ -39,14 +39,14 @@ import {
     profileIndex,
     profilePalette,
 } from '@/lib/store';
-import { lockScroll, unlockScroll } from '@/lib/scrollLock';
+import { lockScroll, unlockScroll } from '@beedywool/kit/lib/scrollLock';
 import type { Action, Button, ButtonShape, DialPage, DialSource, MediaButton, Page, StatItem } from '@/lib/types';
-import { run } from '@/lib/ui';
+import { run } from '@beedywool/kit/lib/ui';
 
-const props = defineProps<{ pid: string; page: string }>();
+const props = defineProps<{ pid: string; pageId: string }>();
 
 const profile = computed(() => findProfile(props.pid));
-const pageIdx = computed(() => profile.value?.pages.findIndex((p) => p.id === props.page) ?? -1);
+const pageIdx = computed(() => profile.value?.pages.findIndex((p) => p.id === props.pageId) ?? -1);
 const page = computed<Page | undefined>(() => profile.value?.pages[pageIdx.value]);
 // The profile's own color when it has one
 const palette = computed(() => profilePalette(profile.value));
@@ -184,7 +184,8 @@ const dialSource = computed({
 });
 const dialStep = computed({
     get: () => dial.value?.step ?? 1,
-    set: (v: number) => dial.value && (dial.value.step = v),
+    // Emptied: NaN, so the check blocks saving until a number is typed (the kit's field gives null)
+    set: (v: number | null) => dial.value && (dial.value.step = v ?? Number.NaN),
 });
 function toggleDialAction(k: 'onUp' | 'onDown', on: boolean) {
     const d = dial.value;
@@ -228,7 +229,7 @@ const mediaFill = (k: MediaButton) =>
 // ---- device ----
 const showing = ref(false);
 function show() {
-    run(showing, () => api.show(props.pid, props.page), 'Shown on the device');
+    run(showing, () => api.show(props.pid, props.pageId), 'Shown on the device');
 }
 </script>
 
@@ -242,30 +243,32 @@ function show() {
 
     <div v-else class="page">
         <div class="page-title">
-            <RouterLink v-tip="`Back to ${profile.name}`" class="icon-btn st" :to="`/profiles/${pid}`"
-                ><Icon name="arrow_back"
+            <RouterLink v-tip="`Back to ${profile.name}`" class="icon-btn st back" :to="`/profiles/${pid}`"
+                ><Icon name="back"
             /></RouterLink>
             <h1 class="ellipsis">{{ page.title || pageTypeInfo(page.type).label }}</h1>
             <span class="chip type-chip"
-                ><Icon :name="pageTypeInfo(page.type).icon" :size="16" /> {{ pageTypeInfo(page.type).label }}</span
+                ><Icon :symbol="pageTypeInfo(page.type).icon" :size="16" /> {{ pageTypeInfo(page.type).label }}</span
             >
-            <button
-                v-tip="
-                    !daemonUp
-                        ? 'Needs the daemon running'
-                        : dirty
-                          ? 'The device shows the saved config: save first to see your edits'
-                          : 'Jump to this page on the device'
-                "
-                class="btn btn-outlined st"
-                type="button"
-                :disabled="showing || !daemonUp"
-                @click="show"
-            >
-                <ShapeLoader v-if="showing" small label="Sending" />
-                <Icon v-else name="cast" :size="18" />
-                Show on device
-            </button>
+            <div class="acts">
+                <button
+                    v-tip="
+                        !daemonUp
+                            ? 'Needs the daemon running'
+                            : dirty
+                              ? 'The device shows the saved config: save first to see your edits'
+                              : 'Jump to this page on the device'
+                    "
+                    class="btn btn-outlined st"
+                    type="button"
+                    :disabled="showing || !daemonUp"
+                    @click="show"
+                >
+                    <ShapeLoader v-if="showing" small label="Sending" />
+                    <Icon v-else name="cast" :size="18" />
+                    Show on device
+                </button>
+            </div>
         </div>
 
         <nav class="page-tabs" aria-label="Pages of this profile">
@@ -277,7 +280,7 @@ function show() {
                 :class="{ on: i === pageIdx }"
                 :aria-current="i === pageIdx ? 'page' : undefined"
             >
-                <Icon :name="pageTypeInfo(p.type).icon" :size="16" /> {{ p.title || pageTypeInfo(p.type).label }}
+                <Icon :symbol="pageTypeInfo(p.type).icon" :size="16" /> {{ p.title || pageTypeInfo(p.type).label }}
             </RouterLink>
         </nav>
 
@@ -310,7 +313,7 @@ function show() {
                                 :aria-selected="selected === b.id"
                                 @click="selected = b.id"
                             >
-                                <Icon :name="b.icon" :size="20" :fill="selected === b.id" />
+                                <Icon :symbol="b.icon" :size="20" :filled="selected === b.id" />
                             </button>
                             <button
                                 v-if="page.center"
@@ -322,7 +325,7 @@ function show() {
                                 :aria-selected="selected === page.center.id"
                                 @click="selected = page.center.id"
                             >
-                                <Icon :name="page.center.icon" :size="20" :fill="selected === page.center.id" />
+                                <Icon :symbol="page.center.icon" :size="20" :filled="selected === page.center.id" />
                             </button>
                             <button
                                 class="btn btn-tonal st add"
@@ -330,10 +333,10 @@ function show() {
                                 :disabled="page.buttons.length >= LIMITS.buttons"
                                 @click="addButton"
                             >
-                                <Icon name="add" :size="18" /> Button
+                                <Icon name="plus" :size="18" /> Button
                             </button>
                             <button v-if="!page.center" class="btn btn-text st add" type="button" @click="addCenter">
-                                <Icon name="add" :size="18" /> Center
+                                <Icon name="plus" :size="18" /> Center
                             </button>
                         </div>
                         <p class="muted small hint">
@@ -353,7 +356,7 @@ function show() {
 
             <section class="side-col">
                 <div v-if="problems.length" class="card problems">
-                    <Icon name="warning" :size="20" />
+                    <Icon name="alert" :size="20" />
                     <div class="grow">
                         <div v-for="(p, i) in problems.slice(0, 4)" :key="i" class="small">
                             {{ p.message }} <span class="muted">({{ p.path.replace(pagePath, 'page') }})</span>
@@ -424,7 +427,7 @@ function show() {
                                 Your Discord voice channel: who’s talking, with mute, deafen and leave.
                             </p>
                             <p v-if="!live.status?.discord?.connected" class="warn-line small">
-                                <Icon name="link_off" :size="16" />
+                                <Icon name="linkOff" :size="16" />
                                 <span
                                     >Discord isn't connected yet.
                                     <RouterLink to="/device#discord">Set it up on the Device page</RouterLink></span
@@ -437,7 +440,7 @@ function show() {
                                 Live OBS: record from the center, switch scenes on the ring.
                             </p>
                             <p v-if="!live.status?.obs?.connected" class="warn-line small">
-                                <Icon name="link_off" :size="16" />
+                                <Icon name="linkOff" :size="16" />
                                 <span
                                     >OBS isn't connected yet.
                                     <RouterLink to="/device#obs">Set it up on the Device page</RouterLink></span
@@ -456,7 +459,7 @@ function show() {
                         </p>
 
                         <p v-else-if="page.type === 'mangohud' && onWindows" class="warn-line small" style="margin: 0">
-                            <Icon name="warning" :size="16" />
+                            <Icon name="alert" :size="16" />
                             <span>Linux only (MangoHud).</span>
                         </p>
 
@@ -493,7 +496,7 @@ function show() {
                                         :disabled="!page.items.includes(s.value) && page.items.length >= LIMITS.stats"
                                         @click="toggleStat(s.value)"
                                     >
-                                        <Icon :name="page.items.includes(s.value) ? 'check' : s.icon" :size="16" />
+                                        <Icon :symbol="page.items.includes(s.value) ? 'check' : s.icon" :size="16" />
                                         {{ s.label }}
                                     </button>
                                 </div>
@@ -523,6 +526,7 @@ function show() {
                             <template v-if="dial.source === 'custom'">
                                 <NumField
                                     v-model="dialStep"
+                                    integer
                                     label="Step"
                                     :min="1"
                                     :max="20"
@@ -641,10 +645,6 @@ function show() {
 </template>
 
 <style scoped>
-.page-title h1 {
-    flex: 1 1 140px;
-    min-width: 0;
-}
 @media (max-width: 560px) {
     .type-chip {
         display: none;

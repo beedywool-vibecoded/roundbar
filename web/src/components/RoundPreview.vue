@@ -4,7 +4,7 @@
 // Buttons can be clicked to select them for editing.
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useAssets } from '@/lib/assets';
-import { buttonPath, type ButtonShape } from '@/lib/shapes';
+import { buttonPath, type ButtonShape } from '@/lib/buttonShapes';
 import { CLOCK_DEFAULTS, IMAGE_DEFAULTS, MEDIA_SHAPE_DEFAULTS, TIMER_DEFAULTS, defaultShape, isGif } from '@/lib/model';
 import { config } from '@/lib/store';
 import type { Button, ColorRole, Page, Palette, StatItem } from '@/lib/types';

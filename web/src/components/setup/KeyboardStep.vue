@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Step 4: the keyboard layout the board types with (device.keyboardLayout).
 import { computed } from 'vue';
-import M3Select from '../M3Select.vue';
+import M3Select from '@beedywool/kit/components/M3Select.vue';
 import SetupHero from './SetupHero.vue';
 import { LAYOUTS, layoutName } from '@/lib/layouts';
 import { config, daemonUp, live } from '@/lib/store';

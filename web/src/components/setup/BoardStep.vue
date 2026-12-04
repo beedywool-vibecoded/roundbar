@@ -1,8 +1,8 @@
 <script setup lang="ts">
 // Step 1: wait for the board, fix access to its USB port, notice a setup it brought along.
 import { computed, ref, watch, watchEffect } from 'vue';
-import Icon from '../Icon.vue';
-import ShapeLoader from '../ShapeLoader.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
+import ShapeLoader from '@beedywool/kit/components/ShapeLoader.vue';
 import SetupHero from './SetupHero.vue';
 import { api } from '@/lib/api';
 import { WEB_INSTALLER, wiz } from '@/lib/setup';
@@ -69,7 +69,7 @@ async function allow() {
             <div class="actions">
                 <button class="btn btn-filled btn-lg st" type="button" :disabled="fixing" @click="allow">
                     <ShapeLoader v-if="fixing" small label="Waiting for the password prompt" />
-                    <Icon v-else name="lock_open" :size="20" />
+                    <Icon v-else name="lockOpen" :size="20" />
                     Allow access
                 </button>
             </div>
@@ -91,7 +91,7 @@ async function allow() {
                     <span>Nothing? Some cables only charge. Try another, without a hub.</span>
                 </li>
                 <li>
-                    <Icon name="rocket_launch" :size="20" />
+                    <Icon name="rocketLaunch" :size="20" />
                     <span>
                         Brand-new board? Put the Roundbar software on it first with the
                         <a :href="WEB_INSTALLER" target="_blank" rel="noopener">web installer</a> (Chrome or Edge), then

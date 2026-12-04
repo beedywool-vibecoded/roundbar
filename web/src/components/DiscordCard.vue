@@ -3,14 +3,14 @@
 // socket with the user's own application. The credentials go straight to the server, which
 // keeps them in ~/.config/roundbar/discord.json; they are never kept in the page.
 import { computed, ref } from 'vue';
-import Icon from './Icon.vue';
-import M3Shape from './M3Shape.vue';
-import ShapeLoader from './ShapeLoader.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
+import M3Shape from '@beedywool/kit/components/M3Shape.vue';
+import ShapeLoader from '@beedywool/kit/components/ShapeLoader.vue';
 import TextField from './TextField.vue';
 import VesktopToggle from './VesktopToggle.vue';
 import { api } from '@/lib/api';
 import { daemonUp, live } from '@/lib/store';
-import { toast, toastError } from '@/lib/ui';
+import { toast, toastError } from '@beedywool/kit/lib/ui';
 
 const discord = computed(() => live.status?.discord);
 const state = computed<'ok' | 'error' | 'none'>(() =>
@@ -108,7 +108,7 @@ async function connect() {
                             :aria-label="showSecret ? 'Hide secret' : 'Show secret'"
                             @click="showSecret = !showSecret"
                         >
-                            <Icon :name="showSecret ? 'visibility_off' : 'visibility'" :size="20" />
+                            <Icon :name="showSecret ? 'visibilityOff' : 'visibility'" :size="20" />
                         </button>
                     </template>
                 </TextField>

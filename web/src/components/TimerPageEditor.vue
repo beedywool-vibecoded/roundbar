@@ -2,8 +2,8 @@
 // A `timer` page: minute presets, Pomodoro cycles and a label. Defaults are stored as
 // missing keys.
 import { computed, ref } from 'vue';
-import Icon from './Icon.vue';
-import M3Switch from './M3Switch.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
+import M3Switch from '@beedywool/kit/components/M3Switch.vue';
 import TextField from './TextField.vue';
 import { LIMITS, TIMER_DEFAULTS } from '@/lib/model';
 import type { TimerPage } from '@/lib/types';
@@ -97,7 +97,7 @@ const label = computed({
                     </span>
                 </label>
                 <button class="btn btn-tonal st" type="submit" :disabled="full || !draft.trim() || !!draftError">
-                    <Icon name="add" :size="18" /> Add
+                    <Icon name="plus" :size="18" /> Add
                 </button>
             </form>
             <p v-if="draftError" class="tf-help err" style="margin: 0">{{ draftError }}</p>

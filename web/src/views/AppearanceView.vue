@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
-import Icon from '@/components/Icon.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
 import RoundPreview from '@/components/RoundPreview.vue';
-import M3Switch from '@/components/M3Switch.vue';
-import M3Slider from '@/components/M3Slider.vue';
+import M3Switch from '@beedywool/kit/components/M3Switch.vue';
+import M3Slider from '@beedywool/kit/components/M3Slider.vue';
 import SeedPicker from '@/components/SeedPicker.vue';
 import WeatherCard from '@/components/WeatherCard.vue';
-import { devicePalette } from '@/lib/theme';
+import { devicePalette } from '@/lib/devicePalette';
 import { config } from '@/lib/store';
 import { pageTypeInfo } from '@/lib/model';
 import { PALETTE_ROLES, type Page, type ThemeMode } from '@/lib/types';
@@ -65,7 +65,7 @@ const shown = computed(() => samples.value[Math.min(sample.value, samples.value.
                             <div>Mode</div>
                             <div class="muted small">For the device. Profile colors follow it too.</div>
                         </div>
-                        <div class="seg" role="radiogroup" aria-label="Device mode">
+                        <div class="segmented" role="radiogroup" aria-label="Device mode">
                             <button
                                 v-for="m in MODES"
                                 :key="m.id"
@@ -76,7 +76,7 @@ const shown = computed(() => samples.value[Math.min(sample.value, samples.value.
                                 :aria-checked="theme.mode === m.id"
                                 @click="theme.mode = m.id"
                             >
-                                <Icon :name="m.icon" :size="18" /> {{ m.label }}
+                                <Icon :symbol="m.icon" :size="18" /> {{ m.label }}
                             </button>
                         </div>
                     </div>
@@ -163,7 +163,7 @@ const shown = computed(() => samples.value[Math.min(sample.value, samples.value.
                         :aria-selected="sample === i"
                         @click="sample = i"
                     >
-                        <Icon :name="sample === i ? 'check' : pageTypeInfo(p.type).icon" :size="16" />
+                        <Icon :symbol="sample === i ? 'check' : pageTypeInfo(p.type).icon" :size="16" />
                         {{ pageTypeInfo(p.type).label }}
                     </button>
                 </div>

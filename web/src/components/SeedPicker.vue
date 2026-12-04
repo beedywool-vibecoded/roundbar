@@ -1,8 +1,8 @@
 <script setup lang="ts">
 // Seed color: the preset swatches, a custom color picker and a hex field applied once valid.
 import { computed, ref, watch } from 'vue';
-import Icon from './Icon.vue';
-import { SEEDS, validHex } from '@/lib/theme';
+import Icon from '@beedywool/kit/components/Icon.vue';
+import { SEEDS, validHex } from '@/lib/devicePalette';
 
 const model = defineModel<string>({ required: true });
 defineProps<{ label: string }>();

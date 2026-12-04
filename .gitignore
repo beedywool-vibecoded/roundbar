@@ -1,3 +1,4 @@
+/node_modules/
 /web/node_modules/
 /internal/configui/dist/*
 !/internal/configui/dist/.gitkeep
@@ -11,3 +12,5 @@
 /firmware/version.txt
 /build/
 /deploy/windows/roundbar.ico
+# Agents' screenshots, per version
+/screenshots/

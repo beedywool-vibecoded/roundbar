@@ -3,9 +3,10 @@
 import { computed, reactive, ref, shallowRef, watch } from 'vue';
 import { ApiError, api, streamStatus } from './api';
 import { matchesAny, normalize, starterConfig, syncProfilePalette, validate, type Issue } from './model';
-import { devicePalette, seed, validHex } from './theme';
+import { seed } from '@beedywool/kit/lib/theme';
+import { devicePalette, validHex } from './devicePalette';
 import type { Config, Palette, Profile, Status, UIState } from './types';
-import { toast } from './ui';
+import { toast } from '@beedywool/kit/lib/ui';
 
 export const config = ref<Config | null>(null);
 const saved = ref('');

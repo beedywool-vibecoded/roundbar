@@ -2,9 +2,9 @@
 // A `clock` page: analog or digital face, the weather line and up to 3 world clocks.
 // Defaults are stored as missing keys.
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
-import Icon from './Icon.vue';
-import M3Dialog from './M3Dialog.vue';
-import M3Switch from './M3Switch.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
+import M3FullscreenDialog from '@beedywool/kit/components/M3FullscreenDialog.vue';
+import M3Switch from '@beedywool/kit/components/M3Switch.vue';
 import TextField from './TextField.vue';
 import { CLOCK_DEFAULTS, LIMITS, timeZones, zoneCity } from '@/lib/model';
 import { config } from '@/lib/store';
@@ -121,7 +121,7 @@ const region = (tz: string) => tz.split('/').slice(0, -1).join(' / ').replace(/_
                     {{ style === 'analog' ? 'A dial with hands' : 'Large numbers with the date' }}
                 </div>
             </div>
-            <div class="seg" role="radiogroup" aria-label="Clock style">
+            <div class="segmented" role="radiogroup" aria-label="Clock style">
                 <button
                     v-for="s in STYLES"
                     :key="s.id"
@@ -132,7 +132,6 @@ const region = (tz: string) => tz.split('/').slice(0, -1).join(' / ').replace(/_
                     :aria-checked="style === s.id"
                     @click="style = s.id"
                 >
-                    <Icon v-if="style === s.id" name="check" :size="18" />
                     {{ s.label }}
                 </button>
             </div>
@@ -160,7 +159,7 @@ const region = (tz: string) => tz.split('/').slice(0, -1).join(' / ').replace(/_
                     :disabled="zones.length >= LIMITS.zones"
                     @click="picking = true"
                 >
-                    <Icon name="add" :size="18" /> Add
+                    <Icon name="plus" :size="18" /> Add
                 </button>
             </div>
             <ol v-if="zones.length" class="zones">
@@ -184,7 +183,7 @@ const region = (tz: string) => tz.split('/').slice(0, -1).join(' / ').replace(/_
                             :disabled="i === 0"
                             @click="move(i, -1)"
                         >
-                            <Icon name="arrow_upward" :size="18" />
+                            <Icon name="arrowUpward" :size="18" />
                         </button>
                         <button
                             v-tip="'Move down'"
@@ -193,17 +192,17 @@ const region = (tz: string) => tz.split('/').slice(0, -1).join(' / ').replace(/_
                             :disabled="i === zones.length - 1"
                             @click="move(i, 1)"
                         >
-                            <Icon name="arrow_downward" :size="18" />
+                            <Icon name="arrowDownward" :size="18" />
                         </button>
                         <button v-tip="'Remove'" class="icon-btn st" type="button" @click="remove(i)">
-                            <Icon name="delete" :size="18" />
+                            <Icon name="remove" :size="18" />
                         </button>
                     </div>
                 </li>
             </ol>
         </div>
 
-        <M3Dialog v-model="picking" title="Add a world clock">
+        <M3FullscreenDialog v-model="picking" title="Add a world clock" no-cancel>
             <label class="field search">
                 <Icon name="search" />
                 <input ref="search" v-model="q" placeholder="Search a city or region" aria-label="Search time zones" />
@@ -221,7 +220,7 @@ const region = (tz: string) => tz.split('/').slice(0, -1).join(' / ').replace(/_
                 </li>
                 <li v-if="!found.length" class="muted" style="padding: 12px">No time zone matches "{{ q }}".</li>
             </ul>
-        </M3Dialog>
+        </M3FullscreenDialog>
     </div>
 </template>
 

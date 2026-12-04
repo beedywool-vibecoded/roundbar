@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Step 3: which desktop the daemon follows and what works there, in plain words.
 import { computed, watchEffect } from 'vue';
-import Icon from '../Icon.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
 import SetupHero from './SetupHero.vue';
 import { wiz } from '@/lib/setup';
 import { daemonUp, live } from '@/lib/store';
@@ -79,12 +79,12 @@ watchEffect(() => (wiz.auto.desktop = !daemonUp.value || allOk.value));
 
             <ul class="features">
                 <li v-for="f in features" :key="f.name" :class="{ off: !f.ok }">
-                    <span class="ic"><Icon :name="f.icon" :size="20" /></span>
+                    <span class="ic"><Icon :symbol="f.icon" :size="20" /></span>
                     <span class="grow">
                         <span class="name">{{ f.name }}</span>
                         <span v-if="!f.ok" class="muted small">{{ f.off }}</span>
                     </span>
-                    <Icon :name="f.ok ? 'check' : noExtension ? 'schedule' : 'block'" :size="20" class="mark" />
+                    <Icon :name="f.ok ? 'check' : noExtension ? 'clock' : 'block'" :size="20" class="mark" />
                 </li>
             </ul>
         </template>

@@ -3,13 +3,13 @@
 // password goes straight to the server, which keeps it in ~/.config/roundbar/obs.json; it is
 // never kept in the config, in the page or in browser storage.
 import { computed, ref } from 'vue';
-import Icon from './Icon.vue';
-import M3Shape from './M3Shape.vue';
-import ShapeLoader from './ShapeLoader.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
+import M3Shape from '@beedywool/kit/components/M3Shape.vue';
+import ShapeLoader from '@beedywool/kit/components/ShapeLoader.vue';
 import TextField from './TextField.vue';
 import { api } from '@/lib/api';
 import { daemonUp, live } from '@/lib/store';
-import { toast, toastError } from '@/lib/ui';
+import { toast, toastError } from '@beedywool/kit/lib/ui';
 
 const obs = computed(() => live.status?.obs);
 const state = computed<'ok' | 'error' | 'none'>(() =>
@@ -78,7 +78,7 @@ async function connect() {
                 </div>
                 <div v-if="state === 'ok'" class="live small">
                     <span class="chip" :class="obs!.recording ? 'rec' : 'chip-outline'">
-                        <Icon :name="obs!.recording ? 'radio_button_checked' : 'circle'" :size="14" />
+                        <Icon :name="obs!.recording ? 'radioButtonChecked' : 'circle'" :size="14" />
                         {{ obs!.recording ? 'Recording' : 'Not recording' }}
                     </span>
                     <span class="chip" :class="obs!.streaming ? 'onair' : 'chip-outline'">
@@ -119,7 +119,7 @@ async function connect() {
                         :aria-label="showPassword ? 'Hide password' : 'Show password'"
                         @click="showPassword = !showPassword"
                     >
-                        <Icon :name="showPassword ? 'visibility_off' : 'visibility'" :size="20" />
+                        <Icon :name="showPassword ? 'visibilityOff' : 'visibility'" :size="20" />
                     </button>
                 </template>
             </TextField>

@@ -1,14 +1,14 @@
 <script setup lang="ts">
 // Edits one radial button: icon, label, color role, tap and optional hold action.
 import { computed } from 'vue';
-import Icon from './Icon.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
 import IconPicker from './IconPicker.vue';
 import TextField from './TextField.vue';
 import ActionEditor from './ActionEditor.vue';
-import M3Switch from './M3Switch.vue';
+import M3Switch from '@beedywool/kit/components/M3Switch.vue';
 import ShapePicker from './ShapePicker.vue';
 import { COLOR_ROLES, LIMITS, SHAPE_LABELS, defaultShape } from '@/lib/model';
-import { buttonPath, type ButtonShape } from '@/lib/shapes';
+import { buttonPath, type ButtonShape } from '@/lib/buttonShapes';
 import type { Action, Button, ColorRole, Page, Palette } from '@/lib/types';
 
 const model = defineModel<Button>({ required: true });
@@ -58,7 +58,7 @@ function swatch(c: ColorRole): [string, string] {
                     :disabled="index === 0"
                     @click="emit('move', -1)"
                 >
-                    <Icon name="arrow_back" :size="20" />
+                    <Icon name="back" :size="20" />
                 </button>
                 <button
                     v-tip="'Move forward on the ring'"
@@ -67,7 +67,7 @@ function swatch(c: ColorRole): [string, string] {
                     :disabled="index >= count - 1"
                     @click="emit('move', 1)"
                 >
-                    <Icon name="arrow_back" :size="20" style="rotate: 180deg" />
+                    <Icon name="back" :size="20" style="rotate: 180deg" />
                 </button>
             </template>
             <button
@@ -79,7 +79,7 @@ function swatch(c: ColorRole): [string, string] {
                 :disabled="!center && count <= 1"
                 @click="emit('remove')"
             >
-                <Icon name="delete" :size="20" />
+                <Icon name="remove" :size="20" />
             </button>
             <button class="icon-btn st close" type="button" aria-label="Close" @click="emit('close')">
                 <Icon name="close" :size="20" />
@@ -133,7 +133,7 @@ function swatch(c: ColorRole): [string, string] {
                 </p>
             </div>
 
-            <p class="section-label"><Icon name="touch_app" :size="18" /> Tap</p>
+            <p class="section-label"><Icon name="touchApp" :size="18" /> Tap</p>
             <ActionEditor :model-value="model.tap" :pages="pages" @update:model-value="set('tap', $event as Action)" />
 
             <div class="hold-row">

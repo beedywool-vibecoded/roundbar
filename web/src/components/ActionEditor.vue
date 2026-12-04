@@ -1,11 +1,11 @@
 <script setup lang="ts">
 // Edits one Action of any type in the spec, with a Test button that runs it for real.
 import { computed, onBeforeUnmount, ref } from 'vue';
-import Icon from './Icon.vue';
-import M3Select from './M3Select.vue';
+import Icon from '@beedywool/kit/components/Icon.vue';
+import M3Select from '@beedywool/kit/components/M3Select.vue';
 import TextField from './TextField.vue';
 import KeyRecorder from './KeyRecorder.vue';
-import ShapeLoader from './ShapeLoader.vue';
+import ShapeLoader from '@beedywool/kit/components/ShapeLoader.vue';
 import { api } from '@/lib/api';
 import { onWindows } from '@/lib/store';
 import {
@@ -23,7 +23,7 @@ import { effectiveLayout, layoutName, untypeable, validText } from '@/lib/layout
 import { comboFromEvent, formatCombo, heldMods, modifierOf, type Modifier } from '@/lib/keys';
 import { config, daemonUp, live } from '@/lib/store';
 import type { Action, ActionType, MediaCmd, MicCmd, ObsRequest, Page, Step } from '@/lib/types';
-import { run, toast } from '@/lib/ui';
+import { run, toast } from '@beedywool/kit/lib/ui';
 
 const model = defineModel<Action>({ required: true });
 const props = defineProps<{ pages: Page[] }>();
@@ -229,7 +229,7 @@ function test() {
                 @click="test"
             >
                 <ShapeLoader v-if="testing" small label="Testing" />
-                <Icon v-else name="play_arrow" :size="18" />
+                <Icon v-else name="play" :size="18" />
                 Test
             </button>
         </div>
@@ -369,7 +369,7 @@ function test() {
                     <span class="num">{{ i + 1 }}</span>
                     <div class="step-body">
                         <div class="step-kind">
-                            <Icon :name="kindInfo(s).icon" :size="18" />
+                            <Icon :symbol="kindInfo(s).icon" :size="18" />
                             {{ kindInfo(s).label }}
                         </div>
                         <KeyRecorder
@@ -416,7 +416,7 @@ function test() {
                             :disabled="i === 0"
                             @click="moveStep(i, -1)"
                         >
-                            <Icon name="arrow_upward" :size="18" />
+                            <Icon name="arrowUpward" :size="18" />
                         </button>
                         <button
                             v-tip="'Move down'"
@@ -425,10 +425,10 @@ function test() {
                             :disabled="i === steps.length - 1"
                             @click="moveStep(i, 1)"
                         >
-                            <Icon name="arrow_downward" :size="18" />
+                            <Icon name="arrowDownward" :size="18" />
                         </button>
                         <button v-tip="'Remove step'" class="icon-btn st" type="button" @click="removeStep(i)">
-                            <Icon name="delete" :size="18" />
+                            <Icon name="remove" :size="18" />
                         </button>
                     </div>
                 </li>
@@ -441,7 +441,7 @@ function test() {
                     <span class="muted small">Pauses become delays. Esc or 10 s idle stops.</span>
                 </span>
                 <button class="btn btn-filled st stop" type="button" @click="stopRecording">
-                    <Icon name="stop" :size="18" fill /> Stop
+                    <Icon name="stop" :size="18" filled /> Stop
                 </button>
             </div>
             <div class="add-steps">
@@ -453,7 +453,7 @@ function test() {
                     :disabled="recording || steps.length >= MAX_STEPS"
                     @click="startRecording"
                 >
-                    <Icon name="radio_button_checked" :size="16" /> Record
+                    <Icon name="radioButtonChecked" :size="16" /> Record
                 </button>
                 <button
                     v-for="k in STEP_KINDS"
@@ -463,7 +463,7 @@ function test() {
                     :disabled="steps.length >= MAX_STEPS"
                     @click="addStep(k.value)"
                 >
-                    <Icon name="add" :size="16" /> {{ k.label }}
+                    <Icon name="plus" :size="16" /> {{ k.label }}
                 </button>
             </div>
         </div>
