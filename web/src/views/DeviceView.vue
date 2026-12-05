@@ -290,6 +290,7 @@ const seconds = (s: number) =>
                             <NumField
                                 :model-value="dev.dimAfter"
                                 integer
+                                required
                                 label="Dim after"
                                 suffix="s"
                                 :min="0"
@@ -299,6 +300,7 @@ const seconds = (s: number) =>
                             <NumField
                                 :model-value="dev.sleepAfter"
                                 integer
+                                required
                                 label="Screen off after"
                                 suffix="s"
                                 :min="0"

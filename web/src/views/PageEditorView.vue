@@ -527,6 +527,7 @@ function show() {
                                 <NumField
                                     v-model="dialStep"
                                     integer
+                                    required
                                     label="Step"
                                     :min="1"
                                     :max="20"
