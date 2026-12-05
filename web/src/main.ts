@@ -11,14 +11,25 @@ import { ICONS } from './icons';
 import { setUnauthorizedHandler } from './lib/api';
 import { authProblem } from './lib/session';
 import { loadAll, startLive } from './lib/store';
+import { UPDATES } from './lib/updates';
 
 // The kit's install: identity, mark, icons, then the theme (the first paint already has the device's
 // last seed), tooltips and stale-chunk reloads. No service worker: the Go service serves the page
-// on 127.0.0.1 for one session. Roundbar keeps its own API client (lib/api.ts, the Go server's
+// on 127.0.0.1 for one session (About opens the releases instead, lib/updates.ts). Roundbar keeps its own API client (lib/api.ts, the Go server's
 // token protocol), so the kit's `api` isn't configured.
 const app = createApp(App)
     .use(router)
-    .use(kit, { app: APP, mark: MARK, icons: ICONS, router, theme: THEME, pwa: false });
+    .use(kit, {
+        app: APP,
+        mark: MARK,
+        icons: ICONS,
+        router,
+        theme: THEME,
+        pwa: false,
+        updates: UPDATES,
+        // No sign-in, no installing from the browser, and the colors follow the device's theme
+        settings: { auth: false, appCard: false, seed: false },
+    });
 
 setUnauthorizedHandler(() => (authProblem.value = 'expired'));
 if (!token && !mockMode) authProblem.value = 'missing';

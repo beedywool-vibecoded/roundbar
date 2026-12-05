@@ -10,6 +10,7 @@ import ConfirmDialog from '@beedywool/kit/components/ConfirmDialog.vue';
 import ShapeLoader from '@beedywool/kit/components/ShapeLoader.vue';
 import M3Shape from '@beedywool/kit/components/M3Shape.vue';
 import Icon from '@beedywool/kit/components/Icon.vue';
+import { pageKey as keyOf } from '@beedywool/kit/lib/settingsTabs';
 import { NAV } from './app';
 import { confirm } from './lib/ask';
 import { authProblem } from './lib/session';
@@ -43,8 +44,9 @@ const stopFirstRun = watch(
         if (!ui.setupDone && route.path === '/') void router.replace('/setup');
     }
 );
-// The page editor keeps its state while switching buttons; it changes key per page.
-const pageKey = computed(() => route.path);
+// The page editor keeps its state while switching buttons; it changes key per page. The settings
+// tabs share one page (meta.tabs).
+const pageKey = computed(() => keyOf(route));
 
 const device = computed(() => {
     if (!live.connected && !live.status) return { tone: 'idle', text: 'Connecting…' };

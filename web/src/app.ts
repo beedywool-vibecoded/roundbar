@@ -34,11 +34,12 @@ export const MARK: KitMark = {
     },
 };
 
-/** Three sections: the rail on a computer, the bottom bar on a phone (no hub) */
+/** Four sections: the rail on a computer, the bottom bar on a phone (no hub) */
 export const NAV: NavItem[] = [
     { to: '/', label: 'Profiles', icon: 'layers', also: ['/profiles'] },
     { to: '/appearance', label: 'Appearance', icon: 'palette' },
     { to: '/device', label: 'Device', icon: 'devices' },
+    { to: '/settings', label: 'Settings', icon: 'settings' },
 ];
 
 // One role's color in a scheme (the kit's `tone`, kept here so node tests load this file alone)
