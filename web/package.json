@@ -11,7 +11,7 @@
         "icons": "ICON_NAMES=\"$(node -p \"Object.keys(require('../shared/icons.json')).join(',')\")\" sh node_modules/@beedywool/kit/tools/build-icons.sh"
     },
     "dependencies": {
-        "@beedywool/kit": "https://github.com/beedywool-vibecoded/kit/releases/download/v0.2.1/beedywool-kit-0.2.1.tgz",
+        "@beedywool/kit": "https://github.com/beedywool-vibecoded/kit/releases/download/v0.3.8/beedywool-kit-0.3.8.tgz",
         "@material/material-color-utilities": "^0.3.0",
         "vue": "^3.5.44",
         "vue-router": "^4.6.4"
