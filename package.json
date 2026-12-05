@@ -9,7 +9,7 @@
         "format:check": "prettier --check ."
     },
     "devDependencies": {
-        "@beedywool/kit": "https://github.com/beedywool-vibecoded/kit/releases/download/v0.4.0/beedywool-kit-0.4.0.tgz",
+        "@beedywool/kit": "https://github.com/beedywool-vibecoded/kit/releases/download/v0.5.2/beedywool-kit-0.5.2.tgz",
         "@eslint/js": "^10.0.1",
         "eslint": "^10.15.0",
         "eslint-config-prettier": "^10.1.8",
