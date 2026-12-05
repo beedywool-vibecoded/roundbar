@@ -124,6 +124,8 @@ export const api = {
     // Stored by the daemon in ~/.config/roundbar/obs.json, never in the config
     connectObs: (host: string, port: number, password: string) =>
         request<unknown>('POST', '/api/obs', { host, port, password }),
+    // The Roundbar release this service was built from, "" for a development build
+    version: () => request<{ version: string }>('GET', '/api/version'),
     // This PC's configurator state (~/.config/roundbar/ui.json); PUT merges the fields sent
     ui: () => request<UIState>('GET', '/api/ui'),
     saveUI: (s: Partial<UIState>) => request<UIState>('PUT', '/api/ui', s),

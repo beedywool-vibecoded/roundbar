@@ -369,6 +369,9 @@ and only writes the 9 MB font pack **when it changed**. From a source checkout, 
 also offers _Build from source_. A release (tag `v*`) publishes the binaries, packages, Windows installer, every
 firmware part, the merged `roundbar-full.bin`, the `firmware.json` manifest and `SHA256SUMS`, then updates the web
 installer (details in `docs/spec.md` §6; GitHub Pages must use _GitHub Actions_ as its source).
+Before tagging a release, set `web/package.json`'s `version` to it (`cd web && npm version 0.3.1
+--no-git-tag-version`): Settings › About shows the version the binary was built from (`/api/version`,
+stamped by Go from the tag) and falls back to the page's own when that is unknown.
 
 <table>
 <tr>

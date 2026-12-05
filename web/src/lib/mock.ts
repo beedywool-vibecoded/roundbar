@@ -238,6 +238,8 @@ export async function handle(method: string, path: string, body?: unknown): Prom
                 built: '0.2.0',
                 running: flashing,
             };
+        case 'GET /api/version':
+            return { version: '' };
         case 'GET /api/firmware/release':
             await wait(400);
             return {

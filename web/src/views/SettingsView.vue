@@ -3,13 +3,26 @@
 // Appearance: light, dark or system for the configurator; its colors follow the device's theme, set
 // on the Appearance page (lib/store.ts), so the kit's seed color is left out. App: how Roundbar
 // runs here, and the setup wizard (also on the Device page). About: the version and the releases
-// (lib/updates.ts). The device and the profiles stay on their own pages.
+// (lib/updates.ts). The device and the profiles stay on their own pages. About's version is the one
+// the Go service was built from (GET /api/version); a development build falls back to this page's
+// (web/package.json, bumped with each release).
+import { onMounted, ref } from 'vue';
 import Icon from '@beedywool/kit/components/Icon.vue';
 import SettingsPage from '@beedywool/kit/components/SettingsPage.vue';
+import { api } from '@/lib/api';
+
+const version = ref<string>();
+onMounted(async () => {
+    try {
+        version.value = (await api.version()).version || undefined;
+    } catch {
+        // an older service without /api/version: the page's own version stays
+    }
+});
 </script>
 
 <template>
-    <SettingsPage>
+    <SettingsPage :version="version">
         <template #appearance>
             <div class="setting">
                 <div class="grow">

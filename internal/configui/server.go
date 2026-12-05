@@ -89,6 +89,7 @@ func Run(open bool) error {
 	mux.HandleFunc("POST /api/udev", s.auth(s.postUdev))
 	mux.HandleFunc("GET /api/apps", s.auth(s.getApps))
 	mux.HandleFunc("GET /api/apps/{id}/icon", s.auth(s.getAppIcon))
+	mux.HandleFunc("GET /api/version", s.auth(s.getVersion))
 	mux.HandleFunc("GET /api/vesktop", s.auth(s.getVesktop))
 	mux.HandleFunc("POST /api/vesktop", s.auth(s.postVesktop))
 	mux.Handle("/", spa())
