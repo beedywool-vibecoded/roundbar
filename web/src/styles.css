@@ -1,5 +1,5 @@
 /* Roundbar's own CSS, after the kit's (@beedywool/kit/styles.css, imported first in main.ts): the icon
-   font, whose subset is the app's (npm run icons: the kit's names, src/icons.ts and every glyph the
+   font, whose subset is the app's (bun run icons: the kit's names, src/icons.ts and every glyph the
    device draws), and what only the configurator uses. */
 @font-face {
     font-family: 'Material Symbols Rounded';

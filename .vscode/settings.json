@@ -1,10 +1,9 @@
 {
-    "//": "Format on save + ESLint autofix on save. Requires the Prettier and ESLint VS Code extensions.",
+    "//": "Format on save with oxfmt, oxlint fixes on save: the Oxc VS Code extension (oxc.oxc-vscode).",
     "editor.formatOnSave": true,
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "oxc.oxc-vscode",
     "editor.codeActionsOnSave": {
-        "source.fixAll.eslint": "explicit"
+        "source.fixAll.oxc": "explicit"
     },
-    "prettier.requireConfig": true,
-    "eslint.validate": ["javascript", "typescript", "vue"]
+    "oxc.fmt.experimental": true
 }

@@ -105,9 +105,8 @@ async function allow() {
             <SetupHero board />
             <h1>Roundbar connected</h1>
             <p class="lead">
-                Found on <code class="plain">{{ dev?.port }}</code><template v-if="dev?.fw">
-                    · firmware {{ dev.fw }}</template
-                >
+                Found on <code class="plain">{{ dev?.port }}</code
+                ><template v-if="dev?.fw"> · firmware {{ dev.fw }}</template>
             </p>
             <div v-if="synced" class="card-inner">
                 <Icon name="restore" :size="24" />

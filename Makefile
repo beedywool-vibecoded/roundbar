@@ -9,7 +9,7 @@ PREFIX ?= $(HOME)/.local
 all: web go
 
 web:
-	cd web && npm install --no-audit --no-fund && npm run build
+	cd web && bun install && bun run build
 
 go:
 	go build -trimpath -ldflags="-s -w -X github.com/beedywool-vibecoded/roundbar/internal/configui.RepoDir=$(CURDIR)" -o $(BIN) ./cmd/roundbar

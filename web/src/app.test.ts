@@ -16,7 +16,7 @@ test('four sections at most in the bottom bar', () => {
 });
 
 test('every glyph the device draws is in the icon font build', () => {
-    // npm run icons passes ../shared/icons.json as ICON_NAMES: keep the script and the list together
+    // bun run icons passes ../shared/icons.json as ICON_NAMES: keep the script and the list together
     const pkg = JSON.parse(read('../package.json')) as { scripts: Record<string, string> };
     assert.match(pkg.scripts.icons ?? '', /ICON_NAMES=.*shared\/icons\.json/);
     const icons = JSON.parse(read('../../shared/icons.json')) as Record<string, number>;

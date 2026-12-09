@@ -47,7 +47,7 @@ func Run(open bool) error {
 	b := make([]byte, 16)
 	_, _ = rand.Read(b)
 	s := &server{token: hex.EncodeToString(b), clients: map[chan []byte]bool{}}
-	if t := os.Getenv("ROUNDBAR_TOKEN"); t != "" { // fixed token for `npm run dev`
+	if t := os.Getenv("ROUNDBAR_TOKEN"); t != "" { // fixed token for `bun run dev`
 		s.token = t
 	}
 
@@ -371,7 +371,7 @@ func spa() http.Handler {
 		}
 		index, err := fs.ReadFile(sub, "index.html")
 		if err != nil {
-			http.Error(w, "configurator not built: run `npm run build` in web/", http.StatusNotFound)
+			http.Error(w, "configurator not built: run `bun run build` in web/", http.StatusNotFound)
 			return
 		}
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")

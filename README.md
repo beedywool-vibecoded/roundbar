@@ -369,7 +369,7 @@ and only writes the 9 MB font pack **when it changed**. From a source checkout, 
 also offers _Build from source_. A release (tag `v*`) publishes the binaries, packages, Windows installer, every
 firmware part, the merged `roundbar-full.bin`, the `firmware.json` manifest and `SHA256SUMS`, then updates the web
 installer (details in `docs/spec.md` §6; GitHub Pages must use _GitHub Actions_ as its source).
-Before tagging a release, set `web/package.json`'s `version` to it (`cd web && npm version 0.3.1
+Before tagging a release, set `web/package.json`'s `version` to it (`cd web && bun pm version 0.3.1
 --no-git-tag-version`): Settings › About shows the version the binary was built from (`/api/version`,
 stamped by Go from the tag) and falls back to the page's own when that is unknown.
 
@@ -436,7 +436,7 @@ stamped by Go from the tag) and falls back to the page's own when that is unknow
 <img src=".github/assets/section-dev-light.svg#gh-light-mode-only" alt="06 | Development" width="100%">
 <img src=".github/assets/section-dev-dark.svg#gh-dark-mode-only" alt="06 | Development" width="100%">
 
-Needs Go, Node and npm (and ESP-IDF v6 for the firmware):
+Needs Go and Bun (and ESP-IDF v6 for the firmware):
 
 ```sh
 make                                              # configurator + Go binary in bin/roundbar
@@ -460,7 +460,7 @@ go run ./tools/fontpack -out firmware/build/fonts.bin   # rebuilds the glyph pac
 - The README visuals are regenerated with `python3 tools/readme-assets.py`.
 - The configurator's shared part (shell, components, styles, fonts, lint and format configs) is
   [`@beedywool/kit`](https://github.com/beedywool-vibecoded/kit), installed from its release tarball in `web/` and
-  the root. After adding an icon to `web/src/icons.ts` or `shared/icons.json`, run `npm run icons` in `web/`.
+  the root. After adding an icon to `web/src/icons.ts` or `shared/icons.json`, run `bun run icons` in `web/`.
 - CI checks Go (`gofmt`, `vet`, tests with `-race`), the configurator (tests, build), formatting and lint, and the
   firmware (in the `espressif/idf:v6.0.3` container).
 

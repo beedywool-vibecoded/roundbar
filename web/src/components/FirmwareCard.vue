@@ -80,9 +80,7 @@ function install() {
                 <dt>Built here</dt>
                 <dd>
                     {{ info.built || 'not built yet' }}
-                    <span class="muted small"
-                        >· <code class="plain small">{{ info.repo }}</code></span
-                    >
+                    <span class="muted small">· <code class="plain small">{{ info.repo }}</code></span>
                 </dd>
             </template>
         </dl>

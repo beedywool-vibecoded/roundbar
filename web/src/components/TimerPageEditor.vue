@@ -64,9 +64,7 @@ const label = computed({
         <div class="card-head"><h2>Timer</h2></div>
         <div class="setting col">
             <div>
-                <div>
-                    Presets <span class="muted small">({{ minutes.length }} / {{ LIMITS.timerPresets }})</span>
-                </div>
+                <div>Presets <span class="muted small">({{ minutes.length }} / {{ LIMITS.timerPresets }})</span></div>
                 <div class="muted small">The ring sets any other duration.</div>
             </div>
             <div class="chips">

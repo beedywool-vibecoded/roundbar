@@ -1,5 +1,5 @@
 // Roundbar's own icon names, on top of the kit's (lib/icons.ts in the kit). Each is a ligature of the
-// self-hosted Material Symbols subset (src/assets/fonts), built by `npm run icons`: the kit's names,
+// self-hosted Material Symbols subset (src/assets/fonts), built by `bun run icons`: the kit's names,
 // these, and every glyph the device can draw (../shared/icons.json, passed as ICON_NAMES), since the
 // icon picker, page types and presets show those as data (`<Icon :symbol="…" />`).
 import type { IconMap } from '@beedywool/kit';

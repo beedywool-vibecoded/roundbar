@@ -33,16 +33,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: oven-sh/setup-bun@v2
         with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: web/package-lock.json
-      - run: npm ci --no-audit --no-fund
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
         working-directory: web
-      - run: npm test
+      - run: bun run test
         working-directory: web
-      - run: npm run build
+      - run: bun run build
         working-directory: web
       - uses: actions/upload-artifact@v4
         with:
@@ -55,13 +53,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: oven-sh/setup-bun@v2
         with:
-          node-version: 24
-          cache: npm
-      - run: npm ci --no-audit --no-fund
-      - run: npm run format:check
-      - run: npm run lint
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - run: bun run format:check
+      - run: bun run lint
 
   firmware:
     name: Firmware (ESP-IDF build)
