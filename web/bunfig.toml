@@ -1,0 +1,4 @@
+# Package scripts start their tools (vite, vue-tsc, oxlint...) on Bun, not on a Node the machine
+# may have: the same runtime here, in CI and in the Docker build. bunx needs its own --bun.
+[run]
+bun = true
